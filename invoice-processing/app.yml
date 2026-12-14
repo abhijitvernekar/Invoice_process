@@ -1,0 +1,44 @@
+version: 2
+runtime: node
+
+name: INVOICE_PROCESSING
+schema: INVOICE_APP
+database: INVOICE_APP_DB
+query_warehouse: COMPUTE_WH
+
+# To change this after the first deploy, drop the app and deploy it again.
+compute_resource: SERVERLESS
+
+label: 'Invoice Ledger'
+description: 'Two-level invoice approval (Transport, then Accounts Payable) with validation and an Oracle-ready payment queue.'
+icon: public/icon.svg
+
+# Serverless only: the path Snowflake checks to decide whether a new version is
+# ready. It points at app/status/route.ts, which answers without doing any work.
+health_check: /status
+
+# A dependency was added to package.json and the lockfile can't be regenerated
+# here, so install reconciles it instead of failing on a lockfile mismatch.
+install:
+  commands:
+    - ['npm', 'install', '--include=dev']
+
+build:
+  commands:
+    - ['npm', 'run', 'build']
+    # For standalone mode
+    - ['cp', '-r', '.next/static', '.next/standalone/.next']
+    - ['cp', '-r', 'public', '.next/standalone']
+    # Standalone includes its own node_modules. Drop the root copy, the links into it
+    # under .next/node_modules, and the build cache in .next/cache.
+    - ['rm', '-rf', 'node_modules', '.next/node_modules', '.next/cache']
+
+run:
+  command: ['node', '.next/standalone/server.js']
+
+# DEMO ONLY: lets the header switch between the dummy approvers in APP_USERS so both
+# approval levels can be tried with one login. Set to "false" (or remove) in production,
+# when the signed-in Snowflake user is matched to APP_USERS instead.
+environment_variables:
+  - name: ALLOW_ACT_AS
+    value: 'true'

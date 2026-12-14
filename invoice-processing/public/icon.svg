@@ -1,0 +1,8 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Invoice Ledger">
+  <rect width="64" height="64" rx="12" fill="#1F4A3C"/>
+  <path d="M18 12h22l8 8v32a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2Z" fill="#F3EEE3"/>
+  <path d="M40 12v8h8" fill="#D6CDB8"/>
+  <path d="M22 26h20M22 32h20M22 38h12" stroke="#1F4A3C" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="43" cy="44" r="10" fill="#F3EEE3" stroke="#B93A22" stroke-width="3"/>
+  <path d="m38.5 44 3.2 3.2 5.8-6.4" stroke="#B93A22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

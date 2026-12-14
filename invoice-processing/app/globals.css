@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* dark: utilities follow the .dark class set by components/theme-provider.tsx */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * THEMING: "ledger paper". Warm paper and ink-green text, a vermilion stamp accent for
+ * rejections, verdigris for approvals and ochre for waiting. Every color is a variable:
+ * light values in :root, dark overrides in .dark.
+ */
+
+@layer base {
+  :root {
+    --brand: #b93a22;
+
+    --background: #f3eee3;
+    --foreground: #1c211b;
+    --card: #fbf8f0;
+    --card-foreground: #1c211b;
+    --popover: #fbf8f0;
+    --popover-foreground: #1c211b;
+
+    --primary: #1f4a3c;
+    --primary-foreground: #fbf8f0;
+    --secondary: #e9e2d2;
+    --secondary-foreground: #1c211b;
+    --muted: #ece6d7;
+    --muted-foreground: #5a5d50;
+    --accent: #e4dcc8;
+    --accent-foreground: #1c211b;
+    --destructive: #b93a22;
+    --destructive-foreground: #fbf8f0;
+    --border: #d6cdb8;
+    --input: #c9bfa6;
+    --ring: #1f4a3c;
+    --radius: 0.375rem;
+
+    --success: #25644e;
+    --warning: #8a5c0e;
+
+    --chart-1: #1f4a3c;
+    --chart-2: #8a5c0e;
+    --chart-3: #b93a22;
+    --chart-4: #4a7a8c;
+    --chart-5: #7a5a86;
+    --chart-grid: #e2d9c3;
+    --chart-axis: #5a5d50;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-brand: var(--brand);
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+@layer base {
+  .dark {
+    --brand: #f07a63;
+
+    --background: #12160f;
+    --foreground: #ece6d6;
+    --card: #1a1f16;
+    --card-foreground: #ece6d6;
+    --popover: #1e241a;
+    --popover-foreground: #ece6d6;
+    --primary: #8fcbae;
+    --primary-foreground: #0e1410;
+    --secondary: #242b1f;
+    --secondary-foreground: #ece6d6;
+    --muted: #1e241a;
+    --muted-foreground: #a5a794;
+    --accent: #2a3224;
+    --accent-foreground: #ece6d6;
+    --destructive: #f07a63;
+    --destructive-foreground: #12160f;
+    --border: #2f3829;
+    --input: #3a4433;
+    --ring: #8fcbae;
+    --success: #6cc7a0;
+    --warning: #e0b04a;
+    --chart-1: #8fcbae;
+    --chart-2: #e0b04a;
+    --chart-3: #f07a63;
+    --chart-4: #7fb4c6;
+    --chart-5: #b79ac4;
+    --chart-grid: #262d21;
+    --chart-axis: #a5a794;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Ruled-ledger texture, used behind the pipeline only. */
+@utility ledger-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    color-mix(in srgb, var(--border) 70%, transparent) 31px,
+    color-mix(in srgb, var(--border) 70%, transparent) 32px
+  );
+}
+
+/* Rubber-stamp status mark: outlined, slightly rotated, in the status color. */
+@utility stamp {
+  display: inline-block;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-2.5deg);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* Motion: sections rise in once; bars grow from their baseline. Off under reduced motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@utility animate-rise {
+  animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility animate-grow-x {
+  animation: grow-x 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-grow-x {
+    animation: none;
+  }
+}
